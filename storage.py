@@ -144,6 +144,13 @@ def get_transcript_since_last_lead(phone_number: str) -> list[dict]:
     existing idx_order_summaries_phone / idx_messages_phone indexes cover both
     queries. (created_at is also returned so the transcript PDF can show
     per-message timestamps.)
+
+    The previous lead's own confirmation reply ("your request has been
+    submitted") is saved a few seconds AFTER its order_summaries row (app.py
+    writes the summary inside the lead turn, then saves the assistant reply), so
+    it lands just past the boundary. If the first message after the boundary is
+    that assistant reply, it belongs to the OLD conversation and is skipped. A
+    customer message there is never skipped (e.g. the reply failed to save).
     """
     with _cursor() as cur:
         cur.execute(
@@ -159,9 +166,19 @@ def get_transcript_since_last_lead(phone_number: str) -> list[dict]:
             )
         else:
             cur.execute(
-                "SELECT role, content, created_at FROM messages "
-                "WHERE phone_number = ? AND created_at > ? ORDER BY id ASC",
+                "SELECT id, role FROM messages WHERE phone_number = ? AND created_at > ? "
+                "ORDER BY id ASC LIMIT 1",
                 (phone_number, last_lead["created_at"]),
+            )
+            first_after = cur.fetchone()
+            if first_after is None:
+                return []
+            # Skip the previous lead's confirmation reply; keep everything else.
+            start_id = first_after["id"] + (1 if first_after["role"] == "assistant" else 0)
+            cur.execute(
+                "SELECT role, content, created_at FROM messages "
+                "WHERE phone_number = ? AND id >= ? ORDER BY id ASC",
+                (phone_number, start_id),
             )
         return [
             {"role": row["role"], "content": row["content"], "created_at": row["created_at"]}
