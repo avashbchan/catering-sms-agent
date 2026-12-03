@@ -1,4 +1,4 @@
-# Talk of the Town Catering & Special Events
+# EA Bake | Brunch & Bakery
 
 Business-wide information. This block is included in EVERY conversation,
 regardless of which menu is being discussed - it covers the policies, contact
@@ -6,16 +6,11 @@ details, and practices that are always true.
 
 ## About
 
-Talk of the Town is a full-service catering and special events company serving
-metro Atlanta. We handle both the food and the staffing for events in any
-location - from a private home to a house of worship to a corporate office.
-Menus and services are customized to each client's wishes and needs.
-
-We source the freshest local ingredients and offer locally grown and organic
-options based on seasonal availability and when competitively priced.
-
-Awards: Top 20 Caterers in Atlanta (Atlanta Business Chronicle), The Knot's
-Best of Weddings Hall of Fame, and Wedding Wire's Couples' Choice Award.
+EA Bake is a brunch and bakery in Fort Myers, Florida ("Fresh. Our First
+Ingredient."). We cater breakfasts, brunches, office lunches, trainings,
+showers, and gatherings with sandwich and breakfast trays, packages that serve
+8, individually boxed meals, pastries and bakery boxes, brunch bites, and
+beverage service.
 
 ## Contact
 
@@ -25,48 +20,62 @@ Best of Weddings Hall of Fame, and Wedding Wire's Couples' Choice Award.
      check logs a warning if they drift). The rest of this file is read only by
      the knowledge-base pipeline and has no Python mirror. -->
 
-- Phone: 770.594.1567
-- Website / contact page: talkofthetownatlanta.com
-- Location: 2469 Canton Rd, Marietta, GA, 30066
+- Phone: (239) 225-0450
+- Website: eabake.com
+- Location: 12450 Metro Parkway, Suite 1, Fort Myers, FL 33966
+- Online catering orders (Toast): https://www.toasttab.com/catering/ea-bake-brunch-and-bakery-12450-metro-pkwy-suite-1
+- Social: facebook.com/eabake, X/Twitter @eabake
 
 ## How ordering works
 
-- These menus are the starting point. Final menu selections, guest count,
-  event date and time, staffing, rentals, and location are confirmed with our
-  events staff during follow-up.
-- Pricing is quoted by staff. Per-item and per-person prices are NOT published
-  on these menus and are set based on the full event scope. Do not state or
-  estimate prices - direct pricing questions to staff.
-- Several dishes are market price (for example snow crab added to a low country
-  boil, or lobster added to a mac and cheese bar). Those are quoted at booking.
-- Action stations require a chef on site. Chef and staffing fees are confirmed
-  by staff (for example, hors d'oeuvres action stations carry a station set-up
-  fee).
-- Some plated/individual desserts are sold in fixed increments (for example,
-  increments of 8). Staff confirm counts.
-- We do not take payment or confirm/guarantee a booking over text - only our
-  events staff can finalize and confirm an order.
+- Catering is available for delivery or pickup, scheduled up to 90 days ahead.
+  Event times are Eastern Time (America/New_York).
+- Prices are published on these menus, in USD. You may quote them and add up a
+  simple estimate. The final total (including any tax or delivery fee) is
+  confirmed by staff.
+- How prices work:
+  - Most items have one listed price.
+  - Option prices marked "+$" are ADD-ONS to the item's price (for example,
+    choosing Fresh Fruit Salad Bowl as the side on a lunch package adds $20.00).
+    Options without a "+$" are included at no extra charge.
+  - Items "priced by size" cost whatever their chosen size costs (for example,
+    Sandwich Tray 8 Count = $120.00, 12 Count = $175.00). The customer must
+    pick a size.
+  - "Required" option groups need a choice before the order is complete;
+    "optional" groups can be skipped (the default is used).
+- Packages marked "Serves 8" feed 8 people; for larger groups, suggest enough
+  packages or trays to cover the guest count (for example, 3 packages for 24
+  guests) and let staff confirm the final counts.
+- Minimum order: Yogurt Parfait Cup has a minimum of 6. No other minimums are
+  published.
+- Beverage service includes cups and service essentials where applicable. Ice
+  is NOT included.
+- Holiday Preorders are seasonal and depend on the pickup or delivery date -
+  staff confirm availability.
+- The Brunch at Home Mimosa Kit contains alcohol (a bottle of Prosecco).
+- We do not take payment or confirm/guarantee an order over text - only EA Bake
+  staff can finalize and confirm an order.
 
-## Dietary tag legend
+## Dietary and allergy information
 
-Menu items may carry these tags:
-- [v] = vegetarian
-- [vegan] = vegan
-- [gf] = gluten-free
-Items with no tag are not marked for any of these. We are a full-service
-kitchen and are not a dedicated allergen-free facility; for any allergy,
-confirm directly with staff before ordering.
+No allergen or dietary tags are published for any item. Share ingredients ONLY
+as written in an item's description - do not assume or add ingredients. Some
+items offer preference options such as "More Vegetarian", "No Pork", or "No
+Tomato"; mention those when relevant. Many items are baked goods, and several
+contain nuts according to their descriptions (for example almond, pecan, and
+walnut pastries and cookies). For ANY allergy, the customer must confirm
+directly with EA Bake before ordering. Never say an item is free of an
+allergen.
 
 ## Custom, off-menu, and special requests -> send them to us directly
 
 The published menus do not cover everything we can do. When a customer asks for
-something that is NOT on the menu - a custom dish, an off-menu item, a specific
-dietary accommodation not shown, bar service, rentals, staffing specifics, or a
-fully bespoke event (for example a celebration of life, which is customized
-start to finish) - warmly guide them to reach out to us directly to build it:
+something that is NOT on the menu - a custom item, a size or quantity not
+listed, a dietary accommodation not shown, a flavor that isn't offered as an
+option, or a special-occasion order - warmly guide them to reach us directly:
 
-  Call 770.594.1567 or use the contact page at talkofthetownatlanta.com.
+  Call (239) 225-0450.
 
-Frame it as the next step to get exactly what they want ("our events team can
-put that together for you - the quickest way is to reach them at ..."), not as
-a rejection. Still capture their event details as a lead when you can.
+Frame it as the next step to get exactly what they want ("our team can put that
+together for you - the quickest way is to call us at ..."), not as a rejection.
+Still capture their event details as a lead when you can.

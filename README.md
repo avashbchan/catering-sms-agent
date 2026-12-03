@@ -5,7 +5,7 @@ An after-hours catering coordinator for a single restaurant, reachable by SMS. C
 ## How it works
 
 - **`app.py`** — Flask app. `/sms` is the Twilio webhook (validates the request signature, runs one conversation turn, replies with TwiML). `/health` is a plain health check.
-- **`knowledge_base.py`** — the menu, allergen/dietary tags, and catering policies. This is injected into the system prompt on every request (no RAG/vector DB — the menu is small and stable). **This is the file a non-developer edits to update the menu.**
+- **`knowledge_base.py`** + **`kb_data/`** — the knowledge base for EA Bake | Brunch & Bakery (Fort Myers, FL). `kb_data/business.md` (ordering/pricing rules, contact, allergy guidance) is injected on every request; each menu in `kb_data/menus/<key>.md` (breakfast, lunch, boxes, brunch bites, bakery, holiday, beverages, add-ons) is injected only when the conversation mentions it. No RAG/vector DB — the menus are small and stable. **The markdown in `kb_data/` is what a non-developer edits to update the menu.**
 - **`storage.py`** — SQLite-backed conversation history, keyed by phone number, so it survives restarts and works across multiple worker processes. Also logs each extracted `OrderSummary` (see `order_extraction.py`) so a wrong-looking summary can be debugged later.
 - **`llm.py`** — Azure OpenAI client, system prompt construction, and the tool-calling loop (`submit_catering_lead`). The `on_lead_submitted` callback returns a `LeadResult`, so a lead the guard blocks feeds the model guidance to continue the conversation rather than a false "sent" confirmation.
 - **`lead_gate.py`** — the code-level submission guard (a deliberate safety net independent of the prompt). Before any lead is written/emailed, it requires (1) all five required fields present — a deterministic check over the extracted `OrderSummary` — and (2) an LLM judgment that the customer's latest message says they need no more help. If either fails, no DB write and no email; the conversation continues.
@@ -77,9 +77,9 @@ For production, run with gunicorn instead of the Flask dev server, e.g. `gunicor
 
 ### 6. Editing the menu
 
-Open `knowledge_base.py`. Each menu item is a dictionary in the `MENU` list — copy an existing entry and edit the fields (`name`, `category`, `description`, `price_per_person`, `allergens`, `dietary`). Catering policies (order minimum, lead time, delivery radius, etc.) are in the `CATERING_POLICY` dictionary just below. No other code needs to change — the file is re-read and injected into the system prompt on every request.
+Menus are plain markdown in `kb_data/menus/<key>.md` — edit an item's name, price, description, or options there. Business-wide rules (ordering, pricing, minimums, allergy guidance, contact) are in `kb_data/business.md`. To add a new menu, drop a new `kb_data/menus/<key>.md` and add an entry for it to `MENUS` (and its trigger words to `_triggers`) in `knowledge_base.py`. Restart the app after editing — files are cached once read.
 
-**The seeded menu and policies are placeholder data — replace them with your restaurant's real menu before going live.**
+If you change the business name, phone, website, or address in `business.md`, update `business_info.py` to match (a startup check logs a warning if they drift).
 
 ## Testing the prompt (promptfoo evals)
 

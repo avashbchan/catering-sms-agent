@@ -76,6 +76,16 @@ choice carries a surcharge, name it in `selections` AND add the surcharge as \
 its own item. If a required package choice (e.g. which entree or which sides) \
 was never made, add it to open_questions.
 
+Quantities and prices: `quantity` is the number of units ordered as the menu \
+prices them (packages, trays, boxes, dozens, gallons, or each) - NOT the guest \
+count, unless the menu prices that item per person. For an item priced by \
+size, put the chosen size in the name (e.g. "Sandwich Tray - 12 Count") and \
+use that size's price as unit_price. An add-on option charge (shown as "+$") \
+is its own surcharge item with the same quantity as the item it modifies. If \
+the customer never settled how many of an item they want, use your best \
+reading of the conversation and add it to open_questions. order_total is the \
+sum of all line totals; leave it null if any item's price is unknown.
+
 Write event_datetime in ISO 8601 local time: "YYYY-MM-DDTHH:MM:SS" when a \
 time was given (e.g. 1pm on Dec 12, 2026 -> "2026-12-12T13:00:00"), or \
 "YYYY-MM-DD" when only a date was given. No timezone offset.

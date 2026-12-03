@@ -28,8 +28,8 @@ _BUSINESS_MD_PATH = os.path.join(_THIS_DIR, "kb_data", "business.md")
 class BusinessInfo:
     """The business's public contact details.
 
-    Note: business.md publishes no customer-facing email — the only contact
-    channels are the phone number and the website contact page — so there is
+    Note: business.md publishes no customer-facing email — the contact
+    channels are the phone number, website, and online ordering page — so there is
     intentionally no `email` field here. (STAFF_EMAIL in config is an internal
     staff notification address, not a customer contact.)
     """
@@ -44,15 +44,15 @@ class BusinessInfo:
         """One-liner for redirecting customers with custom/off-menu/special
         requests to the business directly. Mirrors the phrasing in the
         "Custom, off-menu, and special requests" section of business.md."""
-        return f"Call {self.phone} or use the contact page at {self.website}."
+        return f"Call {self.phone}."
 
 
 # Keep these values in sync with the "## Contact" block of kb_data/business.md.
 BUSINESS = BusinessInfo(
-    name="Talk of the Town Catering & Special Events",
-    phone="770.594.1567",
-    website="talkofthetownatlanta.com",
-    address="2469 Canton Rd, Marietta, GA, 30066",
+    name="EA Bake | Brunch & Bakery",
+    phone="(239) 225-0450",
+    website="eabake.com",
+    address="12450 Metro Parkway, Suite 1, Fort Myers, FL 33966",
 )
 
 

@@ -1,13 +1,14 @@
 """
-Talk of the Town knowledge base - MULTI-MENU, SELECTIVE-INJECTION READY.
+EA Bake knowledge base - MULTI-MENU, SELECTIVE-INJECTION READY.
 
 *** THIS (plus the markdown in kb_data/) IS WHAT A NON-DEVELOPER EDITS TO
     UPDATE THE MENUS. ***
 
-The business has several event-specific menus (barbecue, brunch, corporate,
-hors d'oeuvres, seated dinner, buffet, celebration of life). The always-true
-business info (policies, contact, dietary legend, custom/off-menu redirect)
-lives in kb_data/business.md; each menu's items live in kb_data/menus/<key>.md.
+The business has several catering menus (breakfast, lunch, individual boxes,
+brunch bites, bakery & pantry, holiday preorders, beverages, add-ons), with
+published prices. The always-true business info (ordering and pricing rules,
+contact, allergy guidance, custom/off-menu redirect) lives in
+kb_data/business.md; each menu's items live in kb_data/menus/<key>.md.
 To edit a menu, edit that markdown file. To add a menu, drop a new
 kb_data/menus/<key>.md and add an entry to MENUS below.
 
@@ -46,40 +47,45 @@ _BUSINESS_PATH = os.path.join(_KB_DATA, "business.md")
 # customer's event to a menu; `blurb` is the one-liner shown in the index so the
 # model knows a menu exists even when its detail isn't loaded.
 MENUS = {
-    "bbq": {
-        "name": "Barbecue",
-        "event_types": ["cookout", "picnic", "company picnic", "casual", "bbq", "backyard"],
-        "blurb": "Casual BBQ packages (pulled pork, smoked chicken, brisket, ribs), burgers and hot dogs, low country boil, sides.",
+    "breakfast": {
+        "name": "Breakfast",
+        "event_types": ["breakfast", "brunch", "morning meeting", "breakfast meeting", "early meeting"],
+        "blurb": "Breakfast and brunch packages (serve 8), breakfast sandwich and burrito trays, quiche, oatmeal, bagels, smoked salmon board, pastry trays, fruit, yogurt parfaits.",
     },
-    "brunch": {
-        "name": "Brunch",
-        "event_types": ["brunch", "morning", "shower", "baby shower", "bridal shower", "breakfast reception"],
-        "blurb": "Brunch entrees, frittatas and quiche, action and carving stations, finger sandwiches, breads.",
+    "lunch": {
+        "name": "Lunch",
+        "event_types": ["lunch", "office lunch", "team lunch", "meeting", "luncheon"],
+        "blurb": "Lunch packages (serve 8) with sandwiches, sides, sweets and beverages; sandwich and wrap trays; salads and sides.",
     },
-    "corporate": {
-        "name": "Corporate",
-        "event_types": ["corporate", "office", "business", "meeting", "office lunch", "breakfast meeting", "conference"],
-        "blurb": "Business breakfasts, boxed sandwiches and wraps, executive hot and cold luncheons, sides.",
+    "boxes": {
+        "name": "Individual Boxes",
+        "event_types": ["training", "boxed lunch", "individual", "large group", "grab-and-go"],
+        "blurb": "Individually packed breakfast boxes, sandwich boxes, and lunch bags, priced per box.",
     },
-    "hors_doeuvres": {
-        "name": "Hors d'oeuvres & Enhancements",
-        "event_types": ["cocktail", "reception", "cocktail hour", "appetizers", "enhancements", "happy hour", "mixer"],
-        "blurb": "Passed and displayed appetizers, dips and displays, action and carving stations, dessert stations.",
+    "brunch_bites": {
+        "name": "Brunch Bites",
+        "event_types": ["shower", "baby shower", "bridal shower", "light gathering", "party"],
+        "blurb": "Shareable mini croissant sandwiches, petite quiche, mini dessert and dessert bar trays.",
     },
-    "seated_dinner": {
-        "name": "Seated Served Dinner",
-        "event_types": ["wedding", "gala", "formal dinner", "plated dinner", "rehearsal dinner", "anniversary"],
-        "blurb": "Formal plated dinners: plated appetizers, soups, salads, chicken/beef/seafood/pork/lamb/vegetarian entrees.",
+    "bakery": {
+        "name": "Bakery Preorders & Pantry",
+        "event_types": ["bakery", "pastries by the dozen", "dessert", "gift", "take-home"],
+        "blurb": "Pastries and croissants by the dozen, Danish coffee cake, seasonal sugar cookies, cookie boxes, mimosa kit, jam, granola, brunch board.",
     },
-    "buffet": {
-        "name": "Buffet",
-        "event_types": ["wedding", "reception", "buffet", "large gathering", "party", "graduation", "celebration"],
-        "blurb": "Buffet salads, entrees, vegetables, starches, and pasta sides for larger self-serve events.",
+    "holiday": {
+        "name": "Holiday Preorders",
+        "event_types": ["holiday", "christmas", "thanksgiving", "holiday party", "gift"],
+        "blurb": "Seasonal holiday cookies, walnut roll, stollen, challah, and pies (availability depends on date).",
     },
-    "celebration_of_life": {
-        "name": "Celebration of Life",
-        "event_types": ["memorial", "funeral", "celebration of life", "repast", "wake"],
-        "blurb": "Fully customized memorial catering and staffing; built directly with our events team.",
+    "beverages": {
+        "name": "Beverage Service",
+        "event_types": ["coffee", "drinks", "beverages"],
+        "blurb": "Joe in a Box coffee, hot tea service, gallons of orange juice, lemonade and iced tea, bottled water.",
+    },
+    "add_ons": {
+        "name": "Catering Add Ons",
+        "event_types": ["extras", "add-ons", "plates and utensils"],
+        "blurb": "Extra sides, cookies, chips, fruit cups, additional sandwiches, plates, utensils, and trays.",
     },
 }
 
@@ -111,8 +117,8 @@ def _normalize_active(active_menus) -> list:
 
 def _menu_index(active: list) -> str:
     lines = [
-        "=== AVAILABLE MENUS (event-specific) ===",
-        "This business has several event-specific menus. Only the menu(s) marked "
+        "=== AVAILABLE MENUS ===",
+        "This business has several catering menus. Only the menu(s) marked "
         "[loaded] below have their full item list available right now. For any "
         "other menu, tell the customer you can pull it up - do NOT guess its "
         "items.",
@@ -155,7 +161,7 @@ def render_kb(active_menus=None) -> str:
 #
 # This is the production port of what the eval suite did with an explicit
 # `active_menus` per test: choose the relevant menu(s) from the customer's
-# event so only those are injected, instead of paying for all 7 every message.
+# event so only those are injected, instead of paying for every menu every message.
 # ======================================================================
 
 # The active menu set for the current conversation turn. A ContextVar (not a
@@ -179,22 +185,28 @@ def reset_active_menus(token):
 # names/synonyms. Matched case-insensitively against the conversation text.
 def _triggers(key, meta):
     extra = {
-        "bbq": ["barbecue", "bbq", "smoked", "ribs", "pulled pork"],
-        "brunch": ["brunch", "breakfast"],
-        "corporate": ["corporate", "office", "work lunch", "company lunch"],
-        "hors_doeuvres": ["hors", "appetizer", "hors d'oeuvres", "passed", "canape", "small bites"],
-        "seated_dinner": ["seated", "plated", "sit down", "sit-down", "formal dinner"],
-        "buffet": ["buffet"],
-        "celebration_of_life": ["celebration of life", "memorial", "funeral", "repast", "wake"],
+        "breakfast": ["breakfast", "brunch", "morning", "bagel", "quiche", "burrito", "oatmeal",
+                      "parfait", "yogurt", "pastry", "pastries", "coffee cake", "smoked salmon", "fruit"],
+        "lunch": ["lunch", "sandwich", "wrap", "salad", "office", "meeting", "corporate", "work"],
+        "boxes": ["box", "boxed", "individual", "individually", "training", "lunch bag", "grab and go",
+                  "grab-and-go", "per person"],
+        "brunch_bites": ["shower", "bites", "mini", "petite", "appetizer", "finger food", "dessert tray",
+                         "party"],
+        "bakery": ["bakery", "dozen", "cookie", "danish", "cinnamon roll", "croissant", "almond",
+                   "macaroon", "florentine", "mimosa", "jam", "granola", "dessert", "sweets", "gift"],
+        "holiday": ["holiday", "christmas", "xmas", "thanksgiving", "hanukkah", "new year", "pie",
+                    "stollen", "challah", "snowman", "walnut roll"],
+        "beverages": ["coffee", "tea", "juice", "lemonade", "water", "drink", "beverage", "joe in a box"],
+        "add_ons": ["add on", "add-on", "extra", "plates", "utensils", "napkins", "chips", "forks"],
     }.get(key, [])
     return [t.lower() for t in (list(meta["event_types"]) + [meta["name"].lower()] + extra)]
 
 
-def select_menus_for_conversation(messages, max_menus=3):
+def select_menus_for_conversation(messages, max_menus=4):
     """Return the menu keys relevant to a conversation, newest mention first.
 
     `messages` is the {"role","content"} history (any subset). Scans newest to
-    oldest so a customer who switches events (corporate -> wedding) gets the new
+    oldest so a customer who switches direction (breakfast -> lunch) gets the new
     menu(s) first. Returns [] when nothing matches, so the agent stays in
     routing mode (business + index only) and asks what kind of event it is.
     Capped at `max_menus` to bound token cost.
@@ -305,9 +317,10 @@ def estimate_order_value(selected_items, guest_count):
     Best-effort estimate of order value from KB prices (legacy MENU).
     Returns (estimated_total, matched_items, unmatched_items).
 
-    Talk of the Town's menus do not publish prices, so in production this
-    returns 0 with everything unmatched - staff quote pricing. It stays
-    functional for the priced eval fixtures and any future priced menu.
+    Only used by the email fallback when order extraction fails. Production
+    menus live in markdown (MENU is empty), so this returns 0 with everything
+    unmatched there - the OrderSummary extraction is what prices EA Bake's
+    published menu. It stays functional for the priced eval fixtures.
     """
     if not guest_count or guest_count <= 0:
         guest_count = 1
@@ -327,14 +340,8 @@ def estimate_order_value(selected_items, guest_count):
 # ----------------------------------------------------------------------
 # Selective injection (token savings) - how to enable it later
 #
-# Today get_knowledge_base_text() injects ALL menus every message (~13k tokens
-# for this business) so the agent works with no extra wiring. Most of that is
-# unnecessary once you know the event type. To inject only the relevant menu(s):
-#   1. Pick the active set (e.g. from the event type via MENUS[*]['event_types'],
-#      or let the model request a menu through a `load_menu` tool).
-#   2. Build the system prompt from render_kb(active_menus) instead of
-#      get_knowledge_base_text().
-# Injecting business + index + one menu is ~3k tokens vs ~13k for all menus
-# (about a 77% cut). The v2+/v3/v4 prompt variants are already written to route
-# by event type and to offer to "pull up" a menu that isn't loaded.
+# llm.get_assistant_reply already does this: it picks the active set with
+# select_menus_for_conversation() (keyword triggers above) and builds the
+# system prompt with only those menus loaded. Calls with no active set (e.g.
+# order extraction) get every menu so pricing lookups never miss an item.
 # ----------------------------------------------------------------------
